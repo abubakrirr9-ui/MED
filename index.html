@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shamshodbek Olimjonov | Frontend Dasturchi Portfoliosi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0b14',
+                        cardBg: '#121225',
+                        cardBorder: '#1f1f3a',
+                        purplePrimary: '#6d28d9',
+                        purpleAccent: '#8b5cf6',
+                        purpleGlow: '#a855f7',
+                        textMuted: '#94a3b8'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    },
+                    boxShadow: {
+                        glow: '0 0 25px -5px rgba(139, 92, 246, 0.4)',
+                        glowLg: '0 0 50px -10px rgba(139, 92, 246, 0.5)',
+                        glowSm: '0 0 15px -3px rgba(139, 92, 246, 0.3)'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #080811;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0b14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27274a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+
+        /* Hero Image Circle Glow Background */
+        .hero-glow-bg {
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, rgba(109, 40, 217, 0.15) 55%, rgba(11, 11, 20, 0) 75%);
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(18, 18, 37, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.25);
+        }
+
+        /* Progress Bar Animation */
+        @keyframes fillBar {
+            from { width: 0%; }
+        }
+        .animate-bar {
+            animation: fillBar 1.5s ease-out forwards;
+        }
+
+        /* Floating Code Box Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Hero Purple Badge Pulse */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purpleAccent selection:text-white">
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-card border-b border-cardBorder/50 px-4 lg:px-12 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 text-xl font-bold tracking-wider group">
+                <span class="text-purpleAccent group-hover:text-purpleGlow transition-colors font-mono">&lt;/&gt;</span>
+                <span class="text-white">Shamshodbek</span>
+                <span class="text-xs px-2 py-0.5 rounded bg-purplePrimary/30 text-purpleAccent border border-purpleAccent/30 font-mono">dev</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#home" class="text-white hover:text-purpleAccent transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-purpleAccent">Bosh sahifa</a>
+                <a href="#about" class="text-textMuted hover:text-white transition-colors">Men haqimda</a>
+                <a href="#skills" class="text-textMuted hover:text-white transition-colors">Ko'nikmalar</a>
+                <a href="#projects" class="text-textMuted hover:text-white transition-colors">Loyihalar</a>
+                <a href="#contact" class="text-textMuted hover:text-white transition-colors">Aloqa</a>
+            </nav>
+
+            <!-- Action Button -->
+            <div class="hidden md:flex items-center">
+                <a href="#contact" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purplePrimary to-purpleAccent text-white font-medium text-sm hover:shadow-glow transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2">
+                    Bog'lanish <i class="fa-solid font-mono text-xs hover:translate-x-0.5 hover:-translate-y-0.5 transition-transform">↗</i>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-textMuted hover:text-white text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 pt-4 border-t border-cardBorder/50 flex flex-col space-y-4 text-center">
+            <a href="#home" class="text-purpleAccent font-medium py-2 hover:bg-cardBg rounded">Bosh sahifa</a>
+            <a href="#about" class="text-textMuted hover:text-white py-2 hover:bg-cardBg rounded">Men haqimda</a>
+            <a href="#skills" class="text-textMuted hover:text-white py-2 hover:bg-cardBg rounded">Ko'nikmalar</a>
+            <a href="#projects" class="text-textMuted hover:text-white py-2 hover:bg-cardBg rounded">Loyihalar</a>
+            <a href="#contact" class="text-textMuted hover:text-white py-2 hover:bg-cardBg rounded">Aloqa</a>
+            <a href="#contact" class="w-full py-3 rounded-xl bg-gradient-to-r from-purplePrimary to-purpleAccent text-white font-medium text-sm inline-block">
+                Bog'lanish ↗
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="pt-24 lg:pt-28">
+
+        <!-- HERO SECTION -->
+        <section id="home" class="relative max-w-7xl mx-auto px-6 lg:px-12 py-12 lg:py-24 flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
+            
+            <!-- Hero Background Ambient Glows -->
+            <div class="absolute top-10 left-0 w-96 h-96 bg-purplePrimary/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+            <!-- Left Text Content -->
+            <div class="w-full lg:w-1/2 space-y-6 text-left">
+                <!-- Top Tag -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purplePrimary/20 border border-purpleAccent/30 text-purpleAccent text-xs font-semibold tracking-wider uppercase">
+                    <span class="w-2 h-2 rounded-full bg-purpleAccent animate-ping"></span>
+                    MEN FRONTEND DASTURCHIMAN
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+                    Salom, men <span class="text-transparent bg-clip-text bg-gradient-to-r from-purpleAccent to-purpleGlow">Shamshodbek</span>
+                    <br>
+                    <span class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-200">Veb uchun sifatli loyihalar yarataman.</span>
+                </h1>
+
+                <!-- Subtitle / Bio -->
+                <p class="text-textMuted text-base sm:text-lg leading-relaxed max-w-xl">
+                    Men HTML, CSS, JavaScript va Sass texnologiyalaridan foydalanib zamonaviy hamda foydalanuvchilar uchun qulay veb-saytlar ishlab chiquvchi Frontend dasturchiman.
+                </p>
+
+                <!-- CTA Action Buttons -->
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#projects" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-purplePrimary to-purpleAccent text-white font-semibold text-sm hover:shadow-glow transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-2">
+                        Loyihalarim <i class="fa-solid text-xs font-mono">↗</i>
+                    </a>
+                    <a href="#about" class="px-7 py-3.5 rounded-xl bg-cardBg border border-cardBorder text-gray-200 font-semibold text-sm hover:bg-cardBorder/50 hover:border-purpleAccent/50 transition-all duration-300 flex items-center gap-2">
+                        CV Yuklab olish <i class="fa-solid fa-download text-xs text-purpleAccent"></i>
+                    </a>
+                </div>
+
+                <!-- Technologies I Work With Bar -->
+                <div class="pt-8 border-t border-cardBorder/60">
+                    <p class="text-xs font-semibold text-textMuted tracking-wider uppercase mb-4">FOYDALANADIGAN TEXNOLOGIYALARIM</p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <!-- HTML5 Badge -->
+                        <div class="w-12 h-12 rounded-xl bg-cardBg border border-cardBorder flex items-center justify-center hover:border-orange-500/50 hover:scale-110 transition-all duration-300 group" title="HTML5">
+                            <i class="fa-brands fa-html5 text-2xl text-orange-500 group-hover:drop-shadow-[0_0_8px_rgba(249,115,22,0.6)]"></i>
+                        </div>
+                        <!-- CSS3 Badge -->
+                        <div class="w-12 h-12 rounded-xl bg-cardBg border border-cardBorder flex items-center justify-center hover:border-blue-500/50 hover:scale-110 transition-all duration-300 group" title="CSS3">
+                            <i class="fa-brands fa-css3-alt text-2xl text-blue-500 group-hover:drop-shadow-[0_0_8px_rgba(59,130,246,0.6)]"></i>
+                        </div>
+                        <!-- JavaScript Badge -->
+                        <div class="w-12 h-12 rounded-xl bg-cardBg border border-cardBorder flex items-center justify-center hover:border-yellow-400/50 hover:scale-110 transition-all duration-300 group" title="JavaScript">
+                            <i class="fa-brands fa-js text-2xl text-yellow-400 group-hover:drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]"></i>
+                        </div>
+                        <!-- Sass Badge -->
+                        <div class="w-12 h-12 rounded-xl bg-cardBg border border-cardBorder flex items-center justify-center hover:border-pink-500/50 hover:scale-110 transition-all duration-300 group" title="Sass">
+                            <i class="fa-brands fa-sass text-2xl text-pink-500 group-hover:drop-shadow-[0_0_8px_rgba(236,72,153,0.6)]"></i>
+                        </div>
+                        <!-- Git Badge -->
+                        <div class="w-12 h-12 rounded-xl bg-cardBg border border-cardBorder flex items-center justify-center hover:border-red-500/50 hover:scale-110 transition-all duration-300 group" title="Git">
+                            <i class="fa-brands fa-git-alt text-2xl text-red-500 group-hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)]"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Hero Image Visual Container -->
+            <div class="w-full lg:w-1/2 flex justify-center relative">
+                
+                <!-- Purple Circular Radial Background Glow -->
+                <div class="hero-glow-bg absolute -inset-4 rounded-full -z-10 animate-pulse"></div>
+
+                <div class="relative max-w-md w-full aspect-square rounded-full flex items-center justify-center p-4">
+                    
+                    <!-- Decorative Circular SVG Border -->
+                    <svg class="absolute inset-0 w-full h-full text-purpleAccent/30 animate-[spin_30s_linear_infinite]" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="4, 4" />
+                    </svg>
+
+                    <!-- User Photo Frame (Male Developer Image) -->
+                    <div class="relative w-72 sm:w-80 h-72 sm:h-80 rounded-full overflow-hidden border-2 border-purpleAccent/40 shadow-glowLg bg-cardBg">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                             alt="Olimjonov Shamshodbek Frontend Dasturchi" 
+                             class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700">
+                    </div>
+
+                    <!-- Floating Code Snippet Card Overlay -->
+                    <div class="animate-float absolute bottom-2 -right-2 sm:right-0 bg-darkBg/95 backdrop-blur-md border border-purpleAccent/40 p-4 rounded-2xl shadow-2xl max-w-[260px] text-xs font-mono text-gray-300">
+                        <div class="flex items-center justify-between mb-2 pb-2 border-b border-cardBorder">
+                            <span class="text-purpleAccent font-semibold">&lt;/&gt; Kod</span>
+                            <div class="flex gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+                            </div>
+                        </div>
+                        <p><span class="text-purpleAccent">const</span> <span class="text-blue-400">dasturchi</span> = {</p>
+                        <p class="pl-4"><span class="text-gray-400">ism:</span> <span class="text-green-400">"Shamshodbek"</span>,</p>
+                        <p class="pl-4"><span class="text-gray-400">bilimlar:</span> [<span class="text-green-400">"HTML"</span>, <span class="text-green-400">"CSS"</span>,</p>
+                        <p class="pl-8"><span class="text-green-400">"JavaScript"</span>, <span class="text-green-400">"Sass"</span>],</p>
+                        <p class="pl-4"><span class="text-gray-400">maqsad:</span> <span class="text-green-400">"Mukammal interfeyslar"</span></p>
+                        <p>};</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT ME SECTION -->
+        <section id="about" class="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Description Column -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-bold text-purpleAccent uppercase tracking-widest">MEN HAQIMDA</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                        Raqamli yechimlar va sifatli veb-saytlar yaratishga qiziqaman
+                    </h2>
+                    <p class="text-textMuted text-base leading-relaxed">
+                        Frontend yo'nalishida zamonaviy bilimlarga ega dasturchiman. G'oyalarni toza, samarali va foydalanuvchilar uchun qulay kod orqali hayotga tatbiq etaman.
+                    </p>
+                    <div>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-cardBorder hover:border-purpleAccent bg-cardBg hover:bg-purplePrimary/10 text-white font-medium text-sm transition-all duration-300">
+                            Batafsil ma'lumot <i class="fa-regular fa-user text-purpleAccent"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side Stats Grid -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    
+                    <!-- Stat 1: Tajriba -->
+                    <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-purplePrimary/20 text-purpleAccent flex items-center justify-center text-xl mb-4">
+                            <i class="fa-regular fa-calendar-days"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-white">1+</h3>
+                            <p class="text-xs text-textMuted font-medium mt-1">Yillik Tajriba</p>
+                        </div>
+                    </div>
+
+                    <!-- Stat 2: Loyihalar -->
+                    <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-purplePrimary/20 text-purpleAccent flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-white">10+</h3>
+                            <p class="text-xs text-textMuted font-medium mt-1">Bajarilgan Loyihalar</p>
+                        </div>
+                    </div>
+
+                    <!-- Stat 3: Hamkorlar -->
+                    <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-purplePrimary/20 text-purpleAccent flex items-center justify-center text-xl mb-4">
+                            <i class="fa-regular fa-face-smile"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-white">100%</h3>
+                            <p class="text-xs text-textMuted font-medium mt-1">Mijozlar Mamnuniyati</p>
+                        </div>
+                    </div>
+
+                    <!-- Stat 4: Sifat -->
+                    <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-purplePrimary/20 text-purpleAccent flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-white">100%</h3>
+                            <p class="text-xs text-textMuted font-medium mt-1">Moslashuvchan Dizayn</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- MY SKILLS SECTION -->
+        <section id="skills" class="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+            <!-- Header -->
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-xs font-bold text-purpleAccent uppercase tracking-widest">MENING KO'NIKMALARIM</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Mening Texnologik Bilimlarim</h2>
+            </div>
+
+                    <!-- Floating Code Snippet Card Overlay -->
+                    <div class="animate-float absolute bottom-2 -right-2 sm:right-0 bg-darkBg/95 backdrop-blur-md border border-purpleAccent/40 p-4 rounded-2xl shadow-2xl max-w-[260px] text-xs font-mono text-gray-300">
+                        <div class="flex items-center justify-between mb-2 pb-2 border-b border-cardBorder">
+                            <span class="text-purpleAccent font-semibold">&lt;/&gt; Code</span>
+                            <div class="flex gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+                            </div>
+                        </div>
+                        <p><span class="text-purpleAccent">const</span> <span class="text-blue-400">developer</span> = {</p>
+                        <p class="pl-4"><span class="text-gray-400">name:</span> <span class="text-green-400">"Shamshodbek"</span>,</p>
+                        <p class="pl-4"><span class="text-gray-400">skills:</span> [<span class="text-green-400">"HTML"</span>, <span class="text-green-400">"CSS"</span>,</p>
+                        <p class="pl-8"><span class="text-green-400">"JavaScript"</span>, <span class="text-green-400">"Sass"</span>],</p>
+                        <p class="pl-4"><span class="text-gray-400">passion:</span> <span class="text-green-400">"Building web experiences"</span></p>
+                        <p>};</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT ME SECTION -->
+        <section id="about" class="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Description Column -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-bold text-purpleAccent uppercase tracking-widest">ABOUT ME</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                        I'm passionate about creating digital solutions
+                    </h2>
+                    <p class="text-textMuted text-base leading-relaxed">
+                        With 4+ years of experience in web development, I help businesses and individuals bring their ideas to life through clean, efficient, and user-friendly code.
+                    </p>
+                    <div>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-cardBorder hover:border-purpleAccent bg-cardBg hover:bg-purplePrimary/10 text-white font-medium text-sm transition-all duration-300">
+                            Learn More About Me <i class="fa-regular fa-user text-purpleAccent"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Side Stats Grid (4 Boxes styled exactly like screenshot) -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    
+                    <!-- Stat 1: Years Experience -->
+                    <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-purplePrimary/20 text-purpleAccent flex items-center justify-center text-xl mb-4">
+                            <i class="fa-regular fa-calendar-days"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-white">4+</h3>
+                            <p class="text-xs text-textMuted font-medium mt-1">Years Experience</p>
+                        </div>
+                    </div>
+
+                    <!-- Stat 2: Projects Completed -->
+                    <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-purplePrimary/20 text-purpleAccent flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-white">50+</h3>
+                            <p class="text-xs text-textMuted font-medium mt-1">Projects Completed</p>
+                        </div>
+                    </div>
+
+                    <!-- Stat 3: Happy Clients -->
+                    <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-purplePrimary/20 text-purpleAccent flex items-center justify-center text-xl mb-4">
+                            <i class="fa-regular fa-face-smile"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-white">30+</h3>
+                            <p class="text-xs text-textMuted font-medium mt-1">Happy Clients</p>
+                        </div>
+                    </div>
+
+                    <!-- Stat 4: Client Satisfaction -->
+                    <div class="glass-card p-6 rounded-2xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-purplePrimary/20 text-purpleAccent flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-extrabold text-white">100%</h3>
+                            <p class="text-xs text-textMuted font-medium mt-1">Client Satisfaction</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- MY SKILLS SECTION -->
+        <section id="skills" class="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+            <!-- Header -->
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-xs font-bold text-purpleAccent uppercase tracking-widest">MY SKILLS</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Technologies I Master</h2>
+            </div>
+
+            <!-- Grid of Progress Skill Bars -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Skill: HTML5 -->
+                <div class="glass-card p-5 rounded-2xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-html5 text-orange-500 text-2xl"></i>
+                            <span class="font-bold text-white text-sm">HTML</span>
+                        </div>
+                        <span class="text-xs font-semibold text-purpleAccent">95%</span>
+                    </div>
+                    <div class="w-full bg-cardBorder rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-purplePrimary to-purpleAccent h-2 rounded-full animate-bar" style="width: 95%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill: CSS3 -->
+                <div class="glass-card p-5 rounded-2xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-css3-alt text-blue-500 text-2xl"></i>
+                            <span class="font-bold text-white text-sm">CSS</span>
+                        </div>
+                        <span class="text-xs font-semibold text-purpleAccent">90%</span>
+                    </div>
+                    <div class="w-full bg-cardBorder rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-purplePrimary to-purpleAccent h-2 rounded-full animate-bar" style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill: JavaScript -->
+                <div class="glass-card p-5 rounded-2xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-js text-yellow-400 text-2xl"></i>
+                            <span class="font-bold text-white text-sm">JavaScript</span>
+                        </div>
+                        <span class="text-xs font-semibold text-purpleAccent">90%</span>
+                    </div>
+                    <div class="w-full bg-cardBorder rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-purplePrimary to-purpleAccent h-2 rounded-full animate-bar" style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill: Sass -->
+                <div class="glass-card p-5 rounded-2xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-sass text-pink-500 text-2xl"></i>
+                            <span class="font-bold text-white text-sm">Sass / SCSS</span>
+                        </div>
+                        <span class="text-xs font-semibold text-purpleAccent">85%</span>
+                    </div>
+                    <div class="w-full bg-cardBorder rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-purplePrimary to-purpleAccent h-2 rounded-full animate-bar" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill: Tailwind CSS -->
+                <div class="glass-card p-5 rounded-2xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-wind text-teal-400 text-xl"></i>
+                            <span class="font-bold text-white text-sm">Tailwind CSS</span>
+                        </div>
+                        <span class="text-xs font-semibold text-purpleAccent">90%</span>
+                    </div>
+                    <div class="w-full bg-cardBorder rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-purplePrimary to-purpleAccent h-2 rounded-full animate-bar" style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <!-- Skill: Git & GitHub -->
+                <div class="glass-card p-5 rounded-2xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-git-alt text-red-500 text-2xl"></i>
+                            <span class="font-bold text-white text-sm">Git & GitHub</span>
+                        </div>
+                        <span class="text-xs font-semibold text-purpleAccent">85%</span>
+                    </div>
+                    <div class="w-full bg-cardBorder rounded-full h-2 overflow-hidden">
+                        <div class="bg-gradient-to-r from-purplePrimary to-purpleAccent h-2 rounded-full animate-bar" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- FEATURED PROJECTS SECTION -->
+        <section id="projects" class="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+            <!-- Section Header -->
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-xs font-bold text-purpleAccent uppercase tracking-widest">SO'NGGI LOYIHALARIM</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Men Yaratgan Ishlardan Namunalar</h2>
+            </div>
+
+            <!-- Project Cards Grid (6 Projects) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: Yandex Games Amaliyot -->
+                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between hover:-translate-y-2 transition-all duration-300">
+                    <div>
+                        <div class="relative overflow-hidden aspect-video bg-cardBg border-b border-cardBorder">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Yandex Games Amaliyot" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-purplePrimary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <a href="https://shamshodbek-amaliyot-yandex-games.nelify.app" target="_blank" class="px-4 py-2 bg-purpleAccent text-white text-xs font-semibold rounded-lg shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                    Ko'rish ↗
+                                </a>
+                            </div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-darkBg/80 backdrop-blur-md text-purpleAccent font-mono text-xs border border-purpleAccent/30">
+                                01
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-xl font-bold text-white group-hover:text-purpleAccent transition-colors">Yandex Games Amaliyot</h3>
+                            <p class="text-xs text-textMuted leading-relaxed">
+                                Interaktiv o'yin portal loyihasi. HTML, CSS va JavaScript asosida moslashuvchan interfeys tayyorlangan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-cardBorder/40">
+                        <span class="text-xs text-purpleAccent font-mono">HTML / CSS / JS</span>
+                        <a href="https://shamshodbek-amaliyot-yandex-games.nelify.app" target="_blank" class="text-xs font-semibold text-textMuted hover:text-white transition-colors flex items-center gap-1">
+                            Loyihani ko'rish <i class="fa-solid font-mono text-[10px]">↗</i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: BMW Amaliyot -->
+                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between hover:-translate-y-2 transition-all duration-300">
+                    <div>
+                        <div class="relative overflow-hidden aspect-video bg-cardBg border-b border-cardBorder">
+                            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80" 
+                                 alt="BMW Showcase" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-purplePrimary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <a href="https://shamshodbek-amaliyot-bmw.nelify.app" target="_blank" class="px-4 py-2 bg-purpleAccent text-white text-xs font-semibold rounded-lg shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                    Ko'rish ↗
+                                </a>
+                            </div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-darkBg/80 backdrop-blur-md text-purpleAccent font-mono text-xs border border-purpleAccent/30">
+                                02
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-xl font-bold text-white group-hover:text-purpleAccent transition-colors">BMW Amaliyot</h3>
+                            <p class="text-xs text-textMuted leading-relaxed">
+                                BMW avtomobillari uchun tayyorlangan zamonaviy, animatsiyali taqdimot veb-sayti.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-cardBorder/40">
+                        <span class="text-xs text-purpleAccent font-mono">HTML / Sass / JS</span>
+                        <a href="https://shamshodbek-amaliyot-bmw.nelify.app" target="_blank" class="text-xs font-semibold text-textMuted hover:text-white transition-colors flex items-center gap-1">
+                            Loyihani ko'rish <i class="fa-solid font-mono text-[10px]">↗</i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3: Onlayn Market -->
+                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between hover:-translate-y-2 transition-all duration-300">
+                    <div>
+                        <div class="relative overflow-hidden aspect-video bg-cardBg border-b border-cardBorder">
+                            <img src="https://images.unsplash.com/photo-1556742049-0a67daf4005a?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Onlayn Market Platform" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-purplePrimary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <a href="https://shamshodbek-amaliyot-onlayn-market.nelify.app" target="_blank" class="px-4 py-2 bg-purpleAccent text-white text-xs font-semibold rounded-lg shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                    Ko'rish ↗
+                                </a>
+                            </div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-darkBg/80 backdrop-blur-md text-purpleAccent font-mono text-xs border border-purpleAccent/30">
+                                03
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-xl font-bold text-white group-hover:text-purpleAccent transition-colors">Onlayn Market</h3>
+                            <p class="text-xs text-textMuted leading-relaxed">
+                                Mahsulotlar katalogi va savatcha funksiyasiga ega qulay internet-do'kon veb-sayti.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-cardBorder/40">
+                        <span class="text-xs text-purpleAccent font-mono">Onlayn Do'kon</span>
+                        <a href="https://shamshodbek-amaliyot-onlayn-market.nelify.app" target="_blank" class="text-xs font-semibold text-textMuted hover:text-white transition-colors flex items-center gap-1">
+                            Loyihani ko'rish <i class="fa-solid font-mono text-[10px]">↗</i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4: IT School Amaliyot -->
+                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between hover:-translate-y-2 transition-all duration-300">
+                    <div>
+                        <div class="relative overflow-hidden aspect-video bg-cardBg border-b border-cardBorder">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" 
+                                 alt="IT School Landing" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-purplePrimary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <a href="https://shamshodbek-amaliyot-it-school.nelify.app" target="_blank" class="px-4 py-2 bg-purpleAccent text-white text-xs font-semibold rounded-lg shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                    Ko'rish ↗
+                                </a>
+                            </div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-darkBg/80 backdrop-blur-md text-purpleAccent font-mono text-xs border border-purpleAccent/30">
+                                04
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-xl font-bold text-white group-hover:text-purpleAccent transition-colors">IT School Veb-Sayti</h3>
+                            <p class="text-xs text-textMuted leading-relaxed">
+                                Ta'lim markazi uchun o'quv kurslari va ro'yxatdan o'tish imkoniyati mavjud landing page.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-cardBorder/40">
+                        <span class="text-xs text-purpleAccent font-mono">Ta'lim Portali</span>
+                        <a href="https://shamshodbek-amaliyot-it-school.nelify.app" target="_blank" class="text-xs font-semibold text-textMuted hover:text-white transition-colors flex items-center gap-1">
+                            Loyihani ko'rish <i class="fa-solid font-mono text-[10px]">↗</i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 5: Fast Food Application -->
+                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between hover:-translate-y-2 transition-all duration-300">
+                    <div>
+                        <div class="relative overflow-hidden aspect-video bg-cardBg border-b border-cardBorder">
+                            <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Fast Food Ordering" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-purplePrimary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <a href="https://fast-food.nelify.app" target="_blank" class="px-4 py-2 bg-purpleAccent text-white text-xs font-semibold rounded-lg shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                    Ko'rish ↗
+                                </a>
+                            </div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-darkBg/80 backdrop-blur-md text-purpleAccent font-mono text-xs border border-purpleAccent/30">
+                                05
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-xl font-bold text-white group-hover:text-purpleAccent transition-colors">Fast Food Veb-Sayti</h3>
+                            <p class="text-xs text-textMuted leading-relaxed">
+                                Tezkor taomlar buyurtma qilish va menyularni ko'rib chiqish uchun dinamik dastur.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-cardBorder/40">
+                        <span class="text-xs text-purpleAccent font-mono">Taom Buyurtma</span>
+                        <a href="https://fast-food.nelify.app" target="_blank" class="text-xs font-semibold text-textMuted hover:text-white transition-colors flex items-center gap-1">
+                            Loyihani ko'rish <i class="fa-solid font-mono text-[10px]">↗</i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 6: Shamshodbek Amaliyot -->
+                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col justify-between hover:-translate-y-2 transition-all duration-300">
+                    <div>
+                        <div class="relative overflow-hidden aspect-video bg-cardBg border-b border-cardBorder">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Shamshodbek Main Amaliyot" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-purplePrimary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <a href="https://shamshodbek-amaliyot.nelify.app" target="_blank" class="px-4 py-2 bg-purpleAccent text-white text-xs font-semibold rounded-lg shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                    Ko'rish ↗
+                                </a>
+                            </div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-darkBg/80 backdrop-blur-md text-purpleAccent font-mono text-xs border border-purpleAccent/30">
+                                06
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-xl font-bold text-white group-hover:text-purpleAccent transition-colors">Shamshodbek Amaliyot Portali</h3>
+                            <p class="text-xs text-textMuted leading-relaxed">
+                                Turli frontend mashqlari va interfeys amaliyotlarini o'z ichiga olgan maxsus portal.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-cardBorder/40">
+                        <span class="text-xs text-purpleAccent font-mono">Frontend Amaliyot</span>
+                        <a href="https://shamshodbek-amaliyot.nelify.app" target="_blank" class="text-xs font-semibold text-textMuted hover:text-white transition-colors flex items-center gap-1">
+                            Loyihani ko'rish <i class="fa-solid font-mono text-[10px]">↗</i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- LET'S WORK TOGETHER / CONTACT FOOTER SECTION -->
+        <section id="contact" class="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Left Contact Box -->
+                <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-between space-y-8 border-purpleAccent/20">
+                    <div class="space-y-4">
+                        <span class="text-xs font-bold text-purpleAccent uppercase tracking-widest">BIRGALIKDA ISHLAYMIZ</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Loyiha bo'yicha g'oyangiz bormi?</h2>
+                        <p class="text-textMuted text-sm leading-relaxed">
+                            Men doimo yangi loyihalar va hamkorlik uchun tayyorman. Birgalikda ajoyib dasturiy mahsulot yaratamiz!
+                        </p>
+                    </div>
+
+                    <div>
+                        <button onclick="openModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-purplePrimary to-purpleAccent text-white font-semibold text-sm hover:shadow-glow transition-all duration-300 flex items-center justify-center gap-2">
+                            Xabar Yuborish <i class="fa-solid font-mono text-xs">↗</i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Quote Box & Social Info -->
+                <div class="lg:col-span-6 glass-card p-8 rounded-3xl flex flex-col justify-between space-y-6">
+                    
+                    <!-- Quote / Testimonial Block -->
+                    <div class="space-y-4">
+                        <i class="fa-solid fa-quote-left text-3xl text-purpleAccent/50"></i>
+                        <p class="text-xs sm:text-sm text-gray-300 italic leading-relaxed">
+                            Shamshodbek o'z ishiga mas'uliyatli va toza kod yozadigan iqtidorli Frontend dasturchi. Uning CSS hamda JavaScript bilimlari yuqori darajada.
+                        </p>
+                        <!-- Author (Male Developer Image) -->
+                        <div class="flex items-center gap-3 pt-2">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" 
+                                 alt="Jasur Rahimov" 
+                                 class="w-10 h-10 rounded-full object-cover border border-purpleAccent/40">
+                            <div>
+                                <h4 class="text-xs font-bold text-white">Jasur Rahimov</h4>
+                                <p class="text-[10px] text-textMuted">Lead Developer</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Follow Me & Social Info -->
+                    <div class="pt-6 border-t border-cardBorder/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-[10px] font-bold text-textMuted uppercase tracking-wider mb-2">IJTIMOIY TARMOQLAR</p>
+                            <div class="flex items-center gap-3">
+                                <a href="https://github.com" target="_blank" class="w-9 h-9 rounded-lg bg-cardBg border border-cardBorder text-gray-300 hover:text-white hover:border-purpleAccent flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-github text-sm"></i>
+                                </a>
+                                <a href="https://linkedin.com" target="_blank" class="w-9 h-9 rounded-lg bg-cardBg border border-cardBorder text-gray-300 hover:text-white hover:border-purpleAccent flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-linkedin-in text-sm"></i>
+                                </a>
+                                <a href="https://t.me" target="_blank" class="w-9 h-9 rounded-lg bg-cardBg border border-cardBorder text-gray-300 hover:text-white hover:border-purpleAccent flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-telegram text-sm"></i>
+                                </a>
+                                <a href="https://instagram.com" target="_blank" class="w-9 h-9 rounded-lg bg-cardBg border border-cardBorder text-gray-300 hover:text-white hover:border-purpleAccent flex items-center justify-center transition-colors">
+                                    <i class="fa-brands fa-instagram text-sm"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Direct Contact Email & Phone -->
+                        <div class="space-y-1 text-xs text-textMuted font-mono">
+                            <p class="flex items-center gap-2 hover:text-purpleAccent transition-colors">
+                                <i class="fa-regular fa-envelope text-purpleAccent"></i> shamshodbek@gmail.com
+                            </p>
+                            <p class="flex items-center gap-2 hover:text-purpleAccent transition-colors">
+                                <i class="fa-solid fa-phone text-purpleAccent"></i> +998 90 123 45 67
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER COPYRIGHT -->
+    <footer class="border-t border-cardBorder/60 py-8 px-6 text-center text-xs text-textMuted">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 Shamshodbek Olimjonov. Barcha huquqlar himoyalangan.</p>
+            <p class="flex items-center gap-1">
+                Yaratuvchi: <span class="text-white font-medium">Shamshodbek Olimjonov</span>
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- CONTACT MODAL -->
+    <div id="contact-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full p-6 rounded-2xl border-purpleAccent/40 space-y-4 relative animate-float">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-textMuted hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-bold text-white">Xabar Yuborish</h3>
+            <form onsubmit="handleFormSubmit(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-textMuted mb-1">Ismingiz</label>
+                    <input type="text" required class="w-full px-3 py-2 rounded-lg bg-cardBg border border-cardBorder text-white focus:outline-none focus:border-purpleAccent" placeholder="Ismingizni kiriting">
+                </div>
+                <div>
+                    <label class="block text-textMuted mb-1">Email manzilingiz</label>
+                    <input type="email" required class="w-full px-3 py-2 rounded-lg bg-cardBg border border-cardBorder text-white focus:outline-none focus:border-purpleAccent" placeholder="email@example.com">
+                </div>
+                <div>
+                    <label class="block text-textMuted mb-1">Xabar matni</label>
+                    <textarea rows="3" required class="w-full px-3 py-2 rounded-lg bg-cardBg border border-cardBorder text-white focus:outline-none focus:border-purpleAccent" placeholder="Xabaringizni yozing..."></textarea>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-purplePrimary to-purpleAccent text-white font-semibold hover:shadow-glow transition-all">
+                    Yuborish
+                </button>
+            </form>
+            <div id="form-feedback" class="hidden text-center text-xs text-green-400 font-medium">
+                Xabaringiz muvaffaqiyatli yuborildi!
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Mobile Navigation Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if(mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close Mobile Menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Modal Functions
+        function openModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('form-feedback').classList.add('hidden');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => {
+                closeModal();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
